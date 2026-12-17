@@ -121,9 +121,9 @@ body{background:var(--bg);font-family:"PingFang SC","Microsoft YaHei",system-ui,
 .mixli .msrc{color:#0b7285;background:#e3f4f7;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700}
 .mixfine{margin-top:8px;font-size:11px;color:var(--ink3);line-height:1.5}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="hero-l"><h1>⚔ 东莞区域 · 日锁单龙虎榜</h1><div class="sub">单日达成率硬碰硬 · 数据截至 12月17日 14:57 ｜ 日间实时快照 · 挂零门店进复盘台</div></div><button id="shotBtn" class="shot-btn" title="把当前龙虎榜渲染成图片并复制到剪贴板，直接粘贴到微信/飞书/钉钉">📷 截图复制</button></div>
+<div class="hero"><div class="hero-l"><h1>⚔ 东莞区域 · 日锁单龙虎榜</h1><div class="sub">单日达成率硬碰硬 · 数据截至 12月17日 14:57 ｜ 日间实时快照 · 挂零门店进复盘台</div></div><button id="shotBtn" class="shot-btn" title="一键把整张龙虎榜渲染成高清长图，弹窗预览并可保存到本地">📷 一键生成整页截图</button></div>
 <div class="strip"><div class="box"><div class="lab">东莞今日净增</div><div class="val">15 <small>/ 36</small> <small>41.7%</small></div></div><div class="box"><div class="lab">12月17日 14:57 快照</div><div class="val warn">日间进度</div></div><div class="box"><div class="lab">12月赛 · 第17天</div><div class="val">距月底 14 天</div></div></div>
-<div class="mixbox"><div class="mixhead"><span class="mt">🏬 今日净增 · 门店类型结构</span><span class="mn">12月17日 14:57 口径 · 今日净增共 15 台</span></div><div class="mixbar"><div class="mixseg" style="width:86.67%;background:#2563eb">13</div><div class="mixseg" style="width:13.33%;background:#0ea5e9">2</div></div><div class="mixlegend"><span class="mixli"><i style="background:#2563eb"></i>零跑中心 <b>13</b> 台 <small>87%</small></span><span class="mixli"><i style="background:#0ea5e9"></i>体验中心 <b>2</b> 台 <small>13%</small></span><span class="mixli"><i style="background:#94a3b8"></i>卫星/社区店 <b>0</b> 台 <small>0%</small></span></div><div class="mixfine">主力贡献：零跑中心 13 台 ｜ 体验中心 2 台 ｜ 卫星/社区店 0 台</div></div>
+<div class="mixbox"><div class="mixhead"><span class="mt">🚗 东莞今日车系结构</span><span class="mn">12月17日 14:57 口径 · 订单明细共 16 台（全部锁单）</span></div><div class="mixbar"><div class="mixseg" style="width:43.75%;background:#2563eb">7</div><div class="mixseg" style="width:18.75%;background:#0ea5e9">3</div><div class="mixseg" style="width:12.50%;background:#14b8a6">2</div><div class="mixseg" style="width:6.25%;background:#f59e0b">1</div><div class="mixseg" style="width:6.25%;background:#f97316">1</div><div class="mixseg" style="width:6.25%;background:#ef4444">1</div><div class="mixseg" style="width:6.25%;background:#8b5cf6">1</div></div><div class="mixlegend"><span class="mixli"><i style="background:#2563eb"></i>A10 <b>7</b> 台 <small>44%</small></span><span class="mixli"><i style="background:#0ea5e9"></i>C16 <b>3</b> 台 <small>19%</small></span><span class="mixli"><i style="background:#14b8a6"></i>B01 <b>2</b> 台 <small>12%</small></span><span class="mixli"><i style="background:#f59e0b"></i>B10 <b>1</b> 台 <small>6%</small></span><span class="mixli"><i style="background:#f97316"></i>C10增程 <b>1</b> 台 <small>6%</small></span><span class="mixli"><i style="background:#ef4444"></i>C11 <b>1</b> 台 <small>6%</small></span><span class="mixli"><i style="background:#8b5cf6"></i>D19增程 <b>1</b> 台 <small>6%</small></span></div><div class="mixfine">主力配置：A10-505悦享版 3 台 ｜ A10-505激光雷达版 3 台 ｜ C16-630激光雷达智尊版 6座 2 台</div></div>
 <div class="sec-h"><span class="t">🏆 今日前三</span><span class="n">红榜 · 今日最强战绩</span></div><div class="top3">
 <div class="card first"><div class="medal">🥇</div><div class="name">虎门车城店 <span style="font-size:11px;color:#8b96ad">零跑中心</span></div><div class="rate">125.0%</div><div class="sub">今日净增 5 / 目标 4</div><div class="badge">今日榜首</div></div>
 <div class="card"><div class="medal">🥈</div><div class="name">常朗路店 <span style="font-size:11px;color:#8b96ad">零跑中心</span></div><div class="rate">75.0%</div><div class="sub">今日净增 3 / 目标 4</div><div class="badge gray">距榜首差 50.0 个点</div></div>
@@ -189,6 +189,8 @@ body{background:var(--bg);font-family:"PingFang SC","Microsoft YaHei",system-ui,
       scale: 2,
       useCORS: true,
       logging: false,
+      windowWidth: target.scrollWidth,
+      windowHeight: target.scrollHeight,
       ignoreElements: el => el.id === 'shotBtn' || (el.classList && el.classList.contains('shot-toast'))
     });
     return new Promise(res=>canvas.toBlob(res, 'image/png', 0.95));
@@ -223,8 +225,8 @@ body{background:var(--bg);font-family:"PingFang SC","Microsoft YaHei",system-ui,
     modalEl.className = 'shot-modal';
     const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
     const head = isMobile
-      ? '📱 当前页面无法写入剪贴板，可长按下方图片→"存储图像"'
-      : '💻 当前页面无法写入剪贴板，可右键另存图片，或点击下载 PNG';
+      ? '📱 整页截图已生成，长按下方图片→"存储图像"即可保存'
+      : '💻 整页截图已生成，右键另存图片，或点击「下载 PNG」保存';
     modalEl.innerHTML =
       '<div class="shot-modal-card" role="dialog">' +
         '<div class="shot-modal-head">' + head + '</div>' +
@@ -240,24 +242,24 @@ body{background:var(--bg);font-family:"PingFang SC","Microsoft YaHei",system-ui,
     document.addEventListener('keydown', function esc(e){ if(e.key==='Escape'){ closeModal(); document.removeEventListener('keydown', esc); } });
   }
   btn.addEventListener('click', async ()=>{
-    btn.disabled = true; const old = btn.textContent; btn.textContent = '⏳ 渲染中…';
+    btn.disabled = true; const old = btn.textContent; btn.textContent = '⏳ 生成整页截图中…';
     try{
       const blob = await snapshot();
       if(!blob) throw new Error('生成图片失败');
-      const cp = await copyBlob(blob);
-      if(cp.ok){
-        toast('✅ 已复制到剪贴板，直接 Ctrl+V 粘贴', 'ok');
-      } else {
-        showImageModal(blob);
-        toast('⚠ 无法写入剪贴板，已弹出图片，可右键另存', 'err');
-      }
+      // 直接弹出整页长图预览，可下载 PNG / 长按保存；同时尝试复制一份到剪贴板（失败不影响主流程）
+      showImageModal(blob);
+      copyBlob(blob).then(cp=>{
+        if(cp.ok) toast('✅ 整页截图已生成，已同时复制到剪贴板', 'ok');
+        else toast('✅ 整页截图已生成，可点「下载 PNG」保存', 'ok');
+      });
     } catch(e){
       try{
         const h2c = await ensureH2C();
-        const canvas = await h2c(document.querySelector('.wrap'), { backgroundColor:'#f5f7fb', scale:2, useCORS:true, ignoreElements: el => el.id==='shotBtn'||(el.classList&&el.classList.contains('shot-toast'))});
+        const canvas = await h2c(document.querySelector('.wrap'), { backgroundColor:'#f5f7fb', scale:2, useCORS:true, windowWidth:document.querySelector('.wrap').scrollWidth, ignoreElements: el => el.id==='shotBtn'||(el.classList&&el.classList.contains('shot-toast'))});
         const dataUrl = canvas.toDataURL('image/png');
         const blob = await (await fetch(dataUrl)).blob();
         showImageModal(blob);
+        toast('✅ 整页截图已生成，可点「下载 PNG」保存', 'ok');
       } catch(e2){
         toast('❌ 失败：'+ (e.message||e), 'err');
       }
